@@ -57,19 +57,36 @@ Open `clips.csv` for the game, period and clock, sorted by gain. The last comman
 
 ## Reproduce the study
 
+I tested this on macOS with Python 3.11.8. If you use Anaconda, replace `python3.11` below with the path to your Python 3.11 interpreter (in my case, `~/anaconda3/bin/python`).
 
 ```bash
 git clone https://github.com/chuqicc/creativepass.git
 cd creativepass
+
+# Create a virtual environment
+python3.11 -m venv .venv
+source .venv/bin/activate
+python --version
+
+# Install the pinned dependencies and passread
 python -m pip install -r requirements.txt
 python -m pip install -e ".[dev]" -c requirements.txt
+
+# Download the games and run the unit tests
 passread download --to data/
 python -m pytest
+
+# Find creative passes without rendering animations
+passread find --data data/ --out clips.csv --animate 0
+
+# Reproduce the analysis and video examples
 python -m analysis.controls
 python -m analysis.trust
 python -m analysis.race
 python -m analysis.figs
 ```
+
+All six unit tests should pass. Of **2,860 completed half-court passes**, the model should flag **225 as unexpected** and write **150 creative passes** to `clips.csv`.
 
 Code is released under the [MIT license](LICENSE.md). Data provided by SkillCorner.
 
