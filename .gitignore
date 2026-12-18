@@ -1,0 +1,27 @@
+# Data: download with `passread download --to data/` (SkillCorner open data)
+data/
+.passread_cache/
+.cache/
+
+# Output of the passread command line
+clips.csv
+clips/
+*_all_passes.csv
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+*.part
+
+# Editors and OS
+.DS_Store
+.vscode/
+.idea/
+.env

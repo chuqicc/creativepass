@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "passread"
+version = "0.1.0"
+description = "Read basketball passes before they happen, and find the creative ones: unexpected + dangerous (SkillCorner tracking)."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Chuqi Chen" }]
+requires-python = ">=3.10"
+dependencies = ["numpy", "pandas", "scipy", "scikit-learn", "matplotlib"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+passread = "passread.cli:main"
+
+[tool.setuptools]
+packages = ["passread"]
+
+[tool.setuptools.package-data]
+passread = ["pretrained/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
