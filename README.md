@@ -4,6 +4,12 @@ A pass can break through a defense and leave a teammate wide open. If he misses,
 
 I built `passread` to look for passes that are both **unexpected** and **dangerous**. In ten ACB games, it picked out **150 of 2,860** completed half-court passes for a closer look.
 
+Watch #10 Francisco Alonso. Who would you pass to?
+
+![Alonso passes to Aranitovic for a basket. The arrows show the model’s estimates for each receiver.](figures/clip_top1_creative_pass.gif)
+
+*The model gave #17 Aleksandar Aranitovic just a 2.1% chance of receiving the ball. Alonso found him for two points.*
+
 ## How I read a pass
 
 ![Two models estimate who gets the ball and how likely the team is to shoot. The filter keeps unexpected passes with positive gain.](figures/fig_roadmap.png)
@@ -22,26 +28,21 @@ $$
 \mathrm{Gain} = V_{\mathrm{receiver}} - \sum_{i=1}^{4} p_i V_i
 $$
 
-I call a pass dangerous when gain is positive. For example, the corner pass in the video had a receiving probability of 6.1%. Its estimated team shot probability was 40.6%, compared with a weighted average of 13.5%. It would still make the list if the shooter missed.
+I call a pass dangerous when gain is positive. In the play above, the model estimated an 87.9% chance of a quick shot if Aranitovic received the ball, against a weighted average of 5.5%. The pass would still make the list if he missed.
 
 ## What happened next?
 
-| Pass | Passes | Team shot within 2 s | Assist | Points per chance |
-|---|---:|---:|---:|---:|
-| Expected, not dangerous | 1,730 | 12% | 4% | 0.85 |
-| Expected, dangerous | 905 | 40% | 17% | 0.95 |
-| Unexpected, not dangerous | 75 | 33% | 12% | 0.93 |
-| **Unexpected and dangerous** | **150** | **51%** | **21%** | **1.01** |
+**21.3% of the 150 shortlisted passes were assists, compared with 8.3% of the other 2,710.** I didn’t use assists to select the clips.
 
-Each pass counts once. Several passes can share the same scoring chance and its points.
+The team shot within two seconds after 50.7% of shortlisted passes and 21.5% of the rest. Even among the 225 unexpected passes, the 75 with no positive gain led to a quick shot only 33.3% of the time.
 
-**21.3% of shortlisted passes were assists, compared with 8.3% of the rest** (32/150 vs. 226/2,710). Assists were not used to select passes. Quick shots were the model’s target, so their higher rate is less surprising. The adjusted odds ratio for a quick shot was 2.8 (95% game-bootstrap interval 2.1–4.0). These are associations.
+Quick shots were the model’s target, so some difference is expected. The adjusted odds ratio was 2.8 (95% game-bootstrap interval 2.1–4.0). Scoring chances containing shortlisted passes averaged 1.01 points, counting each shortlisted pass once.
 
-**Limits.** This is retrospective video analysis. Positions and velocities are estimated 0.2 seconds before release using a centred smoothing window that extends to release. Some event context also runs up to release. A quick shot need not be a good shot. With only ten games, I would review the clips before drawing conclusions about the 84 passers who made the list.
+**Limitation.** The model uses tracking data up to the moment of release. A quick shot does not necessarily mean a good scoring opportunity. With only ten games, more data is needed to evaluate individual players’ passing creativity.
 
 ## Quick start
 
-Use Python 3.11 and Git. Run these commands in the same folder.
+Use Python 3.11
 
 ```bash
 python -m pip install git+https://github.com/chuqicc/creativepass
@@ -56,7 +57,6 @@ Open `clips.csv` for the game, period and clock, sorted by gain. The last comman
 
 ## Reproduce the study
 
-From a fresh clone, use a separate Python 3.11 environment and the pinned scientific packages. Small numerical differences can change the shortlist when gain is close to zero.
 
 ```bash
 git clone https://github.com/chuqicc/creativepass.git
@@ -69,11 +69,10 @@ python -m analysis.controls
 python -m analysis.trust
 python -m analysis.race
 python -m analysis.figs
-python -m analysis.roadmap
 ```
-
-The six unit tests run without game data. The last two commands recreate the video examples and workflow figure.
 
 Code is released under the [MIT license](LICENSE.md). Data provided by SkillCorner.
 
-Reference: W. Spearman, A. Basye, G. Dick, R. Hotovy and P. Pop. *Physics-Based Modeling of Pass Probabilities in Soccer.* MIT Sloan Sports Analytics Conference, 2017.
+## Reference
+
+Spearman, William, et al. "[Physics-Based Modeling of Pass Probabilities in Soccer](https://static.hudl.com/craft/downloads/SSAC17-Physics-Based-Modeling-of-Pass-Probabilities-in-Soccer.pdf)." *Proceedings of the 11th MIT Sloan Sports Analytics Conference*, vol. 1, 2017.
